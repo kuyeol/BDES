@@ -5,8 +5,8 @@
 # 1. Get current date
 $now = Get-Date -Format "yyyy.MM.dd(HH:mm)"
 $path = (Split-Path -Leaf (Split-Path (Get-Location))) + ">" + (Split-Path -Leaf (Get-Location))
-$repo = "https://github.com/kuyeol/agent-platform"
-$branch = "z13"
+$repo = "https://github.com/kuyeol/BDES"
+$branch = "main"
 
 gh repo set-default  
 
