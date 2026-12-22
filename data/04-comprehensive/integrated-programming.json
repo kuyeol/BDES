@@ -1,9 +1,336 @@
 {
-  "domains": [],
+  "domains": [
+    {
+      "title": "1. 프로그래밍 언어 개요",
+      "children": [
+        {
+          "title": "가. 프로그래밍 언어의 역사와 특징",
+          "children": [
+            "1. C 언어의 역사와 특징",
+            "2. C++ 언어의 역사와 특징",
+            "3. JAVA 언어의 역사와 특징"
+          ]
+        },
+        {
+          "title": "나. 프로그램 생성과 실행",
+          "children": [
+            "1. 실행 프로그램 생성 절차",
+            "2. 선행 처리기 (in C & C++)",
+            "3. 인터프리터 방식과 컴파일 방식"
+          ]
+        },
+        {
+          "title": "다. 프로그램 개발단계",
+          "children": [
+            "1. 요구사항분석",
+            "2. 설계",
+            "3. 코딩",
+            "4. 디버깅 및 테스팅"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. 객체지향과 절차지향",
+      "children": [
+        "가. 절차지향의 특징과 개념",
+        {
+          "title": "나. 객체지향의 특징과 개념",
+          "children": [
+            "1. 객체지향의 특징",
+            "2. 클래스와 객체",
+            "3. 메시지와 메소드",
+            "4. 캡슐화와 정보은닉",
+            "5. 상속과 다형성"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. 자료형과 변수",
+      "children": [
+        {
+          "title": "가. 자료형",
+          "children": [
+            "1. 기본 자료형",
+            "2. 상수와 리터럴",
+            "3. 배열",
+            "4. 열거형 자료형",
+            "5. 포인터(in C & C++)",
+            "6. 참조 자료형(in C++ & JAVA)",
+            "7. 구조체(in C & C++)",
+            "8. 클래스(in C++ & JAVA)",
+            "9. 문자열"
+          ]
+        },
+        {
+          "title": "나. 변수",
+          "children": [
+            "1. 변수명과 예약어",
+            "2. 변수 유효범위",
+            "3. 전역변수(in C & C++)와 지역변수",
+            "4. 상수형 변수(const, final)",
+            "5. 기억클래스(레지스터, 자동변수, 정적변수, 외부변수)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. 연산자, 수식, 문장, 제어문, 함수",
+      "children": [
+        {
+          "title": "가. 연산자",
+          "children": [
+            "1. 연산자 종류 및 사용",
+            "2. 연산자 우선순위"
+          ]
+        },
+        {
+          "title": "나. 수식 및 문장",
+          "children": [
+            "1. 수식",
+            "2. 복합문"
+          ]
+        },
+        {
+          "title": "다. 제어문",
+          "children": [
+            "1. 분기 제어문(if, switch)",
+            "2. 반복 제어문(for, while, do~while, foreach)",
+            "3. 제어 이동문(break, continue, goto)"
+          ]
+        },
+        {
+          "title": "라. 함수",
+          "children": [
+            "1. 함수 선언 및 정의",
+            "2. 함수 호출",
+            "3. 재귀 호출(recursive call)",
+            "4. 인수 전달방법",
+            "5. 함수오버로딩",
+            "6. 인라인함수",
+            "7. 람다함수"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. 클래스와 객체",
+      "children": [
+        {
+          "title": "가. 클래스",
+          "children": [
+            "1. 멤버변수 및 멤버함수(메소드) 선언",
+            "2. 접근 한정자 - private, protected, public",
+            "3. 생성자 및 소멸자",
+            "4. 멤버함수 오버로딩",
+            "5. 연산자 오버로딩(in C++)",
+            "6. this, super, friend 키워드"
+          ]
+        },
+        {
+          "title": "나. 객체",
+          "children": [
+            "1. 객체 변수 선언",
+            "2. 객체 생성 및 소멸 (new, delete)",
+            "3. 객체 사용(멤버변수접근 및 함수호출)"
+          ]
+        },
+        {
+          "title": "다. 클래스 그룹핑",
+          "children": [
+            "1. 네임스페이스(in C++)",
+            "2. 패키지(in JAVA)"
+          ]
+        },
+        {
+          "title": "라. 템플릿(in C++)",
+          "children": [
+            "3. 템플릿 선언",
+            "2. 템플릿 사용"
+          ]
+        },
+        {
+          "title": "마. 제네릭(in JAVA)",
+          "children": [
+            "1. 제네릭 선언",
+            "2. 제네릭 사용"
+          ]
+        },
+        {
+          "title": "바. 내부 클래스(inner class, in JAVA)",
+          "children": [
+            "1. 내부 클래스",
+            "2. 정적 내부 클래스",
+            "3. 지역 내부 클래스",
+            "4. 익명 내부 클래스"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. 상속(inheritance)",
+      "children": [
+        {
+          "title": "가. 클래스 상속",
+          "children": [
+            "1. 클래스 상속선언",
+            "2. 생성자와 소멸자 호출 순서",
+            "3. 멤버함수 재정의",
+            "4. 추상메소드와 추상클래스",
+            "5. 다중 상속"
+          ]
+        },
+        {
+          "title": "나. 인터페이스 상속",
+          "children": [
+            "1. 인터페이스 선언",
+            "2. 인터페이스 상속",
+            "3. 인터페이스 다중상속"
+          ]
+        },
+        {
+          "title": "다. 다형성(polymorphism)",
+          "children": [
+            "1. 가상함수 선언(in C++)",
+            "2. 멤버함수 동적바인딩",
+            "3. 동적 소멸자(in C++)",
+            "4. 복사 생성자"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "7. 기본 함수 및 클래스 라이브러리",
+      "children": [
+        {
+          "title": "가. 화면 입출력",
+          "children": [
+            "1. C 라이브러리 printf, scanf, puts, gets 등",
+            "2. C++ 라이브러리 cout, cin 등",
+            "3. JAVA 라이브러리 System.out, Scanner, InputStreamReader 등"
+          ]
+        },
+        {
+          "title": "나. 문자열 제어",
+          "children": [
+            "1. C 라이브러리- strlen, strcpy, strcat, sprintf 등",
+            "2. C++ 라이브러리- string 클래스",
+            "3. JAVA 라이브러리- String, StringBuffer 등"
+          ]
+        },
+        {
+          "title": "다. 파일 입출력",
+          "children": [
+            "1. C 라이브러리- fopen, fscanf, fprintf 등",
+            "2. C++ 라이브러리- ifstream, ofstream 등",
+            "3. JAVA 라이브러리- FileReader, FileWriter 등"
+          ]
+        },
+        {
+          "title": "라. 자료 구조",
+          "children": [
+            "1. C++ 라이브러리- STL library: vector, set 등",
+            "2. JAVA 라이브러리- Vector(E), ArrayList&lt;E&gt; 등"
+          ]
+        },
+        {
+          "title": "마. 자바 기본 클래스",
+          "children": [
+            "1. Object 클래스",
+            "2. Wrapper 클래스"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "8. 예외 처리",
+      "children": [
+        {
+          "title": "가. 예외 클래스",
+          "children": [
+            "1. 예외 처리 개념",
+            "2. 예외 처리 문법(try~catch, throw)"
+          ]
+        },
+        {
+          "title": "나. 표준 예외 클래스",
+          "children": [
+            "1. C++ 예외 클래스- exception 등",
+            "2. JAVA 예외 클래스 Exception, RuntimeException 등"
+          ]
+        },
+        "다. 예외 클래스 사용자 정의"
+      ]
+    }
+  ],
   "sections": [
     {
       "title": "시험 문제 예시",
-      "items": []
+      "items": [
+        {
+          "number": 4,
+          "domain": 3,
+          "question": "다음 C++ 프로그램의 출력 결과 값은?",
+          "box": "<pre><code>int main()\n{\n    int values[3][3] = { {1, 2, 3}, {4, 5, 6}, {7, 8, 9} };\n    int sum=0;\n\n    for(int i=0; i &lt; 3; ++i)\n        sum += values[i][i];\n\n    std::cout &lt;&lt; sum;\n    return 0;\n}</code></pre>",
+          "choices": ["① 12", "② 15", "③ 25", "④ 55"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 2,
+          "domain": 4,
+          "question": "다음 명령문과 동일한 의미의 문장은?",
+          "box": "<pre><code>a *= b+ 3;</code></pre>",
+          "choices": [
+            "① a = a + b + 3;",
+            "② a = a * b + 3;",
+            "③ a = a * ( b + 3 );",
+            "④ a = a * 3 + b;"
+          ],
+          "inline": true,
+          "answer": "③"
+        },
+        {
+          "number": 3,
+          "domain": 5,
+          "question": "C++에서 해당 클래스의 메소드 내에서만 접근 가능한 멤버 변수의 접근 한정자로 올바른 것은?",
+          "choices": ["① private", "② public", "③ protected", "④ static"],
+          "inline": true,
+          "answer": "①"
+        },
+        {
+          "number": 6,
+          "domain": 6,
+          "question": "다음 빈칸 ( ㉠ ), ( ㉡ )에 들어갈 내용을 순서대로 쓰시오.",
+          "box": "객체지향 프로그래밍에서 ( ㉠ )은/는 부모 클래스에 정의된 멤버 변수와 메소드를 자식 클래스가 물려받는 것이다. 부모 클래스에 정의된 멤버함수를 자식 클래스가 동일한 이름으로 재작성하는 것을 ( ㉡ )(이)라 말한다.",
+          "answer": "㉠ 상속(inheritance), ㉡ 메소드 오버라이딩(method overriding) or 오버라이딩"
+        },
+        {
+          "number": 1,
+          "domain": 7,
+          "question": "문자열의 길이를 알려주는 C언어의 표준 함수는?",
+          "choices": ["① strcpy", "② strcat", "③ strlen", "④ strchr"],
+          "inline": true,
+          "answer": "③"
+        },
+        {
+          "number": 5,
+          "domain": 7,
+          "question": "다음에서 설명하는 JAVA 클래스는 ?",
+          "box": "java.lang 패키지에 속한 클래스로서 자바 클래스 상속 구조의 최상위에 있다. 사용자가 정의하는 클래스가 별도의 부모 클래스를 지정하지 않았다면 자동적으로 이 클래스의 하위 클래스가 된다.",
+          "choices": ["① String", "② Object", "③ Class", "④ Wrapper"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 7,
+          "domain": 7,
+          "question": "다음 JAVA 프로그램의 출력 결과 값을 차례대로 쓰시오",
+          "box": "<pre><code>public static void main(String[] args)\n{\n    String str = new String(\"A\");\n    StringBuffer strbuff = new StringBuffer(\"A\");\n\n    str.concat(\"BC\");\n    strbuff.append(\"BC\");\n    System.out.println(str);\n    System.out.println(strbuff);\n}</code></pre>",
+          "answer": "A / ABC"
+        }
+      ]
     }
   ]
 }
