@@ -1,7 +1,7 @@
 {
   "siteTitle": "독학학위제 학습 노트",
   "major": "컴퓨터공학",
-  "scheduleYear": "2026년도 시험일정",
+  "scheduleYear": "2027년도 시험일정",
   "footer": "독학학위제 컴퓨터공학 학습 노트",
   "stages": [
 
@@ -84,8 +84,8 @@
           "time": "09:00 ~ 10:40",
           "duration": "100분",
           "subjects": [
-            { "slug": "logic-circuit", "name": "논리회로" },
-            { "slug": "c-programming", "name": "C프로그래밍" }
+            { "slug": "logic-circuit", "name": "논리회로", "ready": true },
+            { "slug": "c-programming", "name": "C프로그래밍", "ready": true }
           ]
         },
         {
@@ -93,8 +93,8 @@
           "time": "11:10 ~ 12:50",
           "duration": "100분",
           "subjects": [
-            { "slug": "data-structure", "name": "자료구조" },
-            { "slug": "machine-learning", "name": "머신러닝", "math": true }
+            { "slug": "data-structure", "name": "자료구조" , "ready": true},
+            { "slug": "machine-learning", "name": "머신러닝", "ready": true, "math": true }
           ]
         },
         {
@@ -109,8 +109,8 @@
           "time": "14:00 ~ 15:40",
           "duration": "100분",
           "subjects": [
-            { "slug": "web-programming", "name": "웹프로그래밍" },
-            { "slug": "computer-architecture", "name": "컴퓨터구조" }
+            { "slug": "web-programming", "name": "웹프로그래밍", "ready": true },
+            { "slug": "computer-architecture", "name": "컴퓨터구조" , "ready": true}
           ]
         },
         {
@@ -118,8 +118,8 @@
           "time": "16:10 ~ 17:50",
           "duration": "100분",
           "subjects": [
-            { "slug": "operating-system", "name": "운영체제" },
-            { "slug": "discrete-math", "name": "이산수학", "math": true }
+            { "slug": "operating-system", "name": "운영체제" , "ready": true},
+            { "slug": "discrete-math", "name": "이산수학", "ready": true, "math": true }
           ]
         }
       ]
@@ -147,8 +147,8 @@
           "time": "09:00 ~ 10:40",
           "duration": "100분",
           "subjects": [
-            { "slug": "deep-learning", "name": "딥러닝", "math": true },
-            { "slug": "computer-network", "name": "컴퓨터네트워크" }
+            { "slug": "deep-learning", "name": "딥러닝", "ready": true, "math": true },
+            { "slug": "computer-network", "name": "컴퓨터네트워크" , "ready": true}
           ]
         },
         {
@@ -156,8 +156,8 @@
           "time": "11:10 ~ 12:50",
           "duration": "100분",
           "subjects": [
-            { "slug": "embedded-system", "name": "임베디드시스템" },
-            { "slug": "software-engineering", "name": "소프트웨어공학" }
+            { "slug": "embedded-system", "name": "임베디드시스템", "ready": true },
+            { "slug": "software-engineering", "name": "소프트웨어공학", "ready": true }
           ]
         },
         {
@@ -172,8 +172,8 @@
           "time": "14:00 ~ 15:40",
           "duration": "100분",
           "subjects": [
-            { "slug": "programming-language", "name": "프로그래밍언어론" },
-            { "slug": "information-security", "name": "정보보호" }
+            { "slug": "programming-language", "name": "프로그래밍언어론", "ready": true },
+            { "slug": "information-security", "name": "정보보호" , "ready": true}
           ]
         },
         {
@@ -181,8 +181,8 @@
           "time": "16:10 ~ 17:50",
           "duration": "100분",
           "subjects": [
-            { "slug": "computer-graphics", "name": "컴퓨터그래픽스", "math": true },
-            { "slug": "oop", "name": "객체지향프로그래밍" }
+            { "slug": "computer-graphics", "name": "컴퓨터그래픽스", "ready": true, "math": true },
+            { "slug": "oop", "name": "객체지향프로그래밍", "ready": true }
           ]
         }
       ]
@@ -202,7 +202,8 @@
       "admission": "1교시 - 시험시작 20분 전, 2~3교시 - 시험 시작 15분 전",
       "passCriteria": [
         "가. 총점합격제: 총점(600점)의 60퍼센트 이상 득점(360점) 시 합격",
-        "나. 과목별합격제: 전 과목(교양2, 전공4) 60점 이상 득점하면 합격"
+        "나. 과목별합격제: 전 과목(교양2, 전공4) 60점 이상 득점하면 합격",
+        "다. 국어, 국사, 외국어 중 택2 과목 (외국어: 실용영어, 실용독일어, 실용프랑스어, 실용중국어, 실용일본어 중 택1)"
       ],
       "layout": "columns",
       "periods": [
@@ -210,10 +211,9 @@
           "label": "1교시",
           "time": "09:00 ~ 10:40",
           "duration": "100분",
-          "note": "국어, 국사, 외국어 중 택2 과목 (외국어: 실용영어, 실용독일어, 실용프랑스어, 실용중국어, 실용일본어 중 택1)",
           "subjects": [
             { "slug": "korean", "name": "국어", "ready": true },
-            { "slug": "practical-english", "name": "실용영어" }
+            { "slug": "practical-english", "name": "실용영어", "ready": true }
           ]
         },
         {
@@ -221,8 +221,8 @@
           "time": "11:10 ~ 12:50",
           "duration": "100분",
           "subjects": [
-            { "slug": "algorithm", "name": "알고리즘", "math": true },
-            { "slug": "integrated-system", "name": "통합컴퓨터시스템" }
+            { "slug": "algorithm", "name": "알고리즘", "ready": true, "math": true },
+            { "slug": "integrated-system", "name": "통합컴퓨터시스템", "ready": true }
           ]
         },
         {
@@ -237,8 +237,8 @@
           "time": "14:00 ~ 15:40",
           "duration": "100분",
           "subjects": [
-            { "slug": "integrated-programming", "name": "통합프로그래밍" },
-            { "slug": "database", "name": "데이터베이스" }
+            { "slug": "integrated-programming", "name": "통합프로그래밍", "ready": true },
+            { "slug": "database", "name": "데이터베이스", "ready": true }
           ]
         }
       ]
