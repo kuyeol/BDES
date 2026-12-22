@@ -99,7 +99,7 @@ function Render-Sidebar {
         $detCls = if ($isActive) { ' class="side-sub active" open' } else { ' class="side-sub"' }
         $lines.Add("    <details$detCls>")
         $lines.Add("      <summary>$($sub.name)</summary>")
-        $lines.Add("      <a href=`"$href`">전체 보기</a>")
+        $lines.Add("      <a href=`"$href`">평가 범위</a>")
         if ((Has-Prop $subData "domains") -and $subData.domains.Count -gt 0) {
           $di = 0
           foreach ($d in $subData.domains) {

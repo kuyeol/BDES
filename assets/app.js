@@ -164,7 +164,7 @@
           const { byDomain, unassignedSections } = groupByDomain(subData.sections || [], domains);
           out.push(`<details class="side-sub${isActive ? ' active' : ''}"${isActive ? ' open' : ''}>`);
           out.push(`<summary>${sub.name}</summary>`);
-          out.push(`<a href="${baseHash}">전체 보기</a>`);
+          out.push(`<a href="${baseHash}">평가 범위</a>`);
           domains.forEach((d, i) => {
             const title = typeof d === 'string' ? d : d.title;
             const qCnt = (byDomain[i + 1] || []).filter(x => x.type !== 'passage').length;
