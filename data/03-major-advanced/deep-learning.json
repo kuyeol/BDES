@@ -1,9 +1,165 @@
 {
-  "domains": [],
-  "sections": [
+  "domains": [
     {
-      "title": "시험 문제 예시",
-      "items": []
+      "title": "1. 딥러닝 기초",
+      "children": [
+        {
+          "title": "가. 딥러닝의 개념",
+          "children": [
+            "1. 딥러닝의 정의",
+            "2. 지도학습, 비지도학습, 준지도학습, 강화학습의 개념",
+            "3. 딥러닝의 발전 과정"
+          ]
+        },
+        {
+          "title": "나. 딥러닝 수학",
+          "children": [
+            "1. 선형 대수",
+            "2. 미적분",
+            "3. 확률 및 통계"
+          ]
+        },
+        {
+          "title": "다. 신경망의 이해",
+          "children": [
+            "1. 퍼셉트론",
+            "2. 활성화 함수",
+            "3. 손실 함수",
+            "4. 옵티마이저"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. 딥러닝 모델",
+      "children": [
+        {
+          "title": "가. 심층 신경망(DNN)",
+          "children": [
+            "1. DNN의 구조와 원리",
+            "2. 응용분야"
+          ]
+        },
+        {
+          "title": "나. 합성곱 신경망(CNN)",
+          "children": [
+            "1. CNN의 구조와 원리",
+            "2. ResNet,VGG,Inception, MobileNet, DenseNet,EfficientNet",
+            "3. 응용 분야"
+          ]
+        },
+        {
+          "title": "다. 순환 신경망(RNN)",
+          "children": [
+            "1. RNN의 구조와 원리",
+            "2. LSTM, GRU",
+            "3. 응용 분야"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. 고급 딥러닝 모델",
+      "children": [
+        {
+          "title": "가. 트랜스포머",
+          "children": [
+            "1. 트랜스포머의 구조와 원리",
+            "2. 어텐션 메커니즘",
+            "3. 위치 인코딩"
+          ]
+        },
+        {
+          "title": "나. 생성적 적대 신경망(GAN)",
+          "children": [
+            "1. GAN의 구조와 원리"
+          ]
+        },
+        {
+          "title": "다. 변이형 오토인코더(VAE)",
+          "children": [
+            "1. VAE의 구조와 원리"
+          ]
+        },
+        {
+          "title": "라. 그래프 신경망(GNN)",
+          "children": [
+            "1. GNN의 구조와 원리",
+            "2. 그래프 합성곱",
+            "3. 귀납적 모델, 전이적 모델"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. 모델 학습 및 최적화",
+      "children": [
+        {
+          "title": "가. 모델 학습 기법",
+          "children": [
+            "1. 하이퍼파라미터 튜닝",
+            "2. 전이 학습"
+          ]
+        },
+        {
+          "title": "나. 최적화 기법",
+          "children": [
+            "1. 미세 조정",
+            "2. 모델 경량화",
+            "3. 드롭아웃과 배치정규화"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. 주요 응용 분야",
+      "children": [
+        {
+          "title": "가. 이미지처리",
+          "children": [
+            "1. 이미지 분류",
+            "2. 이미지 인식",
+            "3. 이미지 생성"
+          ]
+        },
+        {
+          "title": "나. 자연어처리",
+          "children": [
+            "1. 텍스트 생성",
+            "2. 텍스트 요약",
+            "3. 텍스트 분류"
+          ]
+        },
+        "다. 음성처리"
+      ]
+    },
+    {
+      "title": "6. 딥러닝 개발 환경",
+      "children": [
+        {
+          "title": "가. 개발 언어의 종류와 특징",
+          "children": [
+            "1. Python, C++, Java, JavaScript",
+            "2. TypeScript, Go, R"
+          ]
+        },
+        {
+          "title": "나. 라이브러리의 종류와 특징",
+          "children": [
+            "1. PyTorch, TensorFlow, Keras,",
+            "2. Transformers, OpenCV",
+            "3. Pandas, NumPy, Matplotlib, Seaborn"
+          ]
+        },
+        {
+          "title": "다. 개발 플랫폼의 종류와 특징",
+          "children": [
+            "1. Jupyter Notebook, JupyterLab, Google Colab,",
+            "2. VS Code, PyCharm, Spyder"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "sections": []
 }

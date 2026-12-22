@@ -1,9 +1,149 @@
 {
-  "domains": [],
+  "domains": [
+    "1. 어휘 및 숙어",
+    {
+      "title": "2. 문법",
+      "children": [
+        "가. 구두점",
+        "나. 문법"
+      ]
+    },
+    {
+      "title": "3. 독해",
+      "children": [
+        "가. 대의 파악",
+        "나. 주제 파악",
+        "다. 세부 사항 파악",
+        "라. 결론 도출",
+        "마. 논조 이해",
+        "바. 글의 상호관계 분석",
+        "사. 영문 국역"
+      ]
+    },
+    "4. 영작문",
+    {
+      "title": "5. 일상생활에서의 응용",
+      "children": [
+        {
+          "title": "가. 인사 표현",
+          "children": [
+            "1. 소개",
+            "2. 안부"
+          ]
+        },
+        {
+          "title": "나. 일상 표현",
+          "children": [
+            "1. 희.노.애.락 및 기타 감정",
+            "2. 숫자(날짜, 가격, 거리 등)",
+            "3. 날씨.환경.건강",
+            "4. 가족.친구.학교.고향",
+            "5. 취미.직업.계획",
+            "6. 교통수단",
+            "7. 공공기관.은행.병원",
+            "8. 외식.쇼핑.여행.문화",
+            "9. 편지.일기쓰기"
+          ]
+        },
+        {
+          "title": "다. 사교 표현",
+          "children": [
+            "1. 칭찬.축하.감사",
+            "2. 의견(찬성.반대.제안.권유)",
+            "3. 금지.명령.충고",
+            "4. 사과.변명",
+            "5. 부탁.승낙.거절",
+            "6. 약속.초대.방문.배웅",
+            "7. 격려.위로.조문"
+          ]
+        },
+        {
+          "title": "라. 업무 표현",
+          "children": [
+            "1. 인터뷰",
+            "2. 전화.이메일",
+            "3. 메모.보고서",
+            "4. 게시.공고"
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "title": "시험 문제 예시",
-      "items": []
+      "items": [
+        {
+          "number": 1,
+          "domain": 1,
+          "question": "빈칸에 들어갈 말로 가장 알맞은 것을 고르시오.",
+          "box": "The new vintage collection will be available ______ at its online outlet store.",
+          "choices": ["① simply", "② exclusively", "③ finely", "④ accordingly"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 2,
+          "domain": 2,
+          "question": "빈칸에 들어갈 말로 가장 알맞은 것을 고르시오.",
+          "box": "Until the new software programs ______ on your desktop computer, please refrain from accessing the Internet.",
+          "choices": [
+            "① were installing",
+            "② would be installing",
+            "③ is installed",
+            "④ have been installed"
+          ],
+          "inline": true,
+          "answer": "④"
+        },
+        {
+          "number": 3,
+          "domain": 3,
+          "question": "&lt;보기&gt;에서 다음 문장이 들어가기에 가장 적절한 곳은?",
+          "box": "Please inform me of the status of my luggage.<br><br>&lt; 보 기 &gt;<br>To Whom It May Concern,<br><br>On April 21, I took KE Flight 311 from New York to Cancun. The flight itself was very pleasant. However, I was extremely disappointed when I arrived at Cancun Airport. ( A ) First, I learned my luggage was missing, so I spent the entire week in Cancun without any luggage. ( B ) In addition, I haven't been given a message about my luggage by your airline company yet. ( C ) I also want to get reimbursed for the fare. ( D ) I hope to hear from you within the next few days.<br><br>Sincerely,<br>Peter Lang",
+          "choices": ["① A", "② B", "③ C", "④ D"],
+          "inline": true,
+          "answer": "③"
+        },
+        {
+          "number": 7,
+          "domain": 3,
+          "question": "다음 안내문을 한국어로 요약하시오.",
+          "box": "Good morning. This is your conductor speaking. I would like to remind you that all passengers must have a valid ticket for travel. I will be going through the cars shortly to check tickets. Passengers without tickets will be able to purchase them at that time. Thank you.",
+          "answer": "열차 차장이 승객에게 유효한 승차권이 있어야 한다고 상기시켜 주고 있으며, 곧 승차권 확인이 있을 예정이다. 승차권이 없는 사람은 차장을 통해 구입할 수 있다."
+        },
+        {
+          "number": 4,
+          "domain": 4,
+          "question": "한국어의 영어 번역이 어색한 것은?",
+          "choices": [
+            "① 각 용기의 상단에 글씨가 적혀 있다.<br>→ Each of the containers has some writing on the top.",
+            "② 당신이 누군가에게 소개될 때는 언제나 그 사람을 이름으로 호칭하는 것을 규칙으로 삼아라.<br>→ Whenever you are introduced to someone, make a point of addressing the person by name.",
+            "③ 그는 집을 짓는 데 사용되는 다양한 재질을 연구했다.<br>→ He studied many different kinds of materials used to build houses.",
+            "④ 우리가 옛날에 그 땅을 샀더라면, 거기에 공장을 세웠을 텐데.<br>→ If we bought the land, we could have built a plant on it."
+          ],
+          "answer": "④"
+        },
+        {
+          "number": 5,
+          "domain": 5,
+          "question": "다음 대화 중 가장 어색한 것은?",
+          "choices": [
+            "① A: When does this bus leave for Amsterdam?<br>B: In 10 minutes.",
+            "② A: Are you going to the summer concert?<br>B: I really liked the performance.",
+            "③ A: Cathy recommended the new Indian restaurant down the block.<br>B: We ought to try it out sometime.",
+            "④ A: I think the shuttle was supposed to arrive 10 minutes ago.<br>B: Late as usual."
+          ],
+          "answer": "②"
+        },
+        {
+          "number": 6,
+          "domain": 5,
+          "question": "&lt;보기&gt;에서 반대의 의견을 나타내는 표현을 모두 골라 쓰시오.",
+          "box": "&lt; 보 기 &gt;<br>a. We agreed on his idea unanimously.<br>b. They were in favor of his proposals.<br>c. I objected to his idea.<br>d. I couldn't agree with you more.<br>e. I gave thumbs down on his proposals.<br>f. He dissented from her opinion.<br>g. I went along with their proposals.<br>h. I was against his solution.",
+          "answer": "c, e, f, h"
+        }
+      ]
     }
   ]
 }

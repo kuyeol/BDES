@@ -1,9 +1,325 @@
 {
-  "domains": [],
+  "domains": [
+    {
+      "title": "1. 알고리즘의 개요",
+      "children": [
+        {
+          "title": "가. 기본 개념",
+          "children": [
+            "1. 자료의 이해 및 표현",
+            "2. 알고리즘의 이해",
+            "3. 알고리즘의 표현방법",
+            "4. 알고리즘의 성능분석"
+          ]
+        },
+        {
+          "title": "나. 알고리즘 기술 언어",
+          "children": [
+            "1. 변수와 지정문",
+            "2. 반복문",
+            "3. 조건문",
+            "4. 배열",
+            "5. 포인터",
+            "6. 구조체",
+            "7. 함수",
+            "8. 재귀 호출"
+          ]
+        },
+        {
+          "title": "다. 기본 자료 구조",
+          "children": [
+            "1. 순차 자료구조",
+            "2. 연결 자료구조",
+            "3. 스택",
+            "4. 큐"
+          ]
+        },
+        "라. 순환과 점화관계"
+      ]
+    },
+    {
+      "title": "2. 트리",
+      "children": [
+        {
+          "title": "가. 트리의 표현",
+          "children": [
+            "1. 트리의 이해",
+            "2. 이진 트리",
+            "3. 이진 트리의 구현"
+          ]
+        },
+        {
+          "title": "나. 이진 트리의 순회",
+          "children": [
+            "1. 전위 순회",
+            "2. 중위 순회",
+            "3. 후위 순회",
+            "4. 스레드 이진 트리"
+          ]
+        },
+        {
+          "title": "다. 이진 트리의 응용",
+          "children": [
+            "1. 이진 탐색 트리",
+            "2. 균형 이진 탐색 트리",
+            "3. 히프"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. 그래프",
+      "children": [
+        {
+          "title": "가. 그래프의 표현",
+          "children": [
+            "1. 그래프의 구조",
+            "2. 그래프의 구현"
+          ]
+        },
+        {
+          "title": "나. 그래프의 순회",
+          "children": [
+            "1. 깊이 우선 탐색",
+            "2. 너비 우선 탐색",
+            "3.위상정렬(topological sort)"
+          ]
+        },
+        {
+          "title": "다. 그래프의 연결성",
+          "children": [
+            "1. 연결 성분 (connected component)",
+            "2. 이중 연결성(biconnectivity)",
+            "3. 강연결 성분 (strongly connected component)",
+            "4. 합- 찾기 문제"
+          ]
+        },
+        {
+          "title": "라. 최소 비용 신장 트리",
+          "children": [
+            "1. 크루스칼(Kruskal) 알고리즘",
+            "2. 프림(Prim) 알고리즘"
+          ]
+        },
+        {
+          "title": "마. 최단 경로 (shortest path)",
+          "children": [
+            "1. 단일 출발점 최단 경로",
+            "2. 모든 쌍 최단 경로"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. 정렬",
+      "children": [
+        {
+          "title": "가. 내부 정렬",
+          "children": [
+            "1. 교환방식(선택정렬, 버블정렬, 퀵정렬)",
+            "2. 삽입방식(삽입정렬, 쉘정렬)",
+            "3. 병합방식(2- way병합,n- way병합)",
+            "4. 선택방식(히프정렬, 트리정렬)",
+            "5. 분배방식(계수정렬, 기수정렬, 버킷정렬)"
+          ]
+        },
+        "나. 외부 정렬"
+      ]
+    },
+    {
+      "title": "5. 탐색",
+      "children": [
+        "가. 탐색의 이해",
+        {
+          "title": "나. 비교 탐색",
+          "children": [
+            "1. 순차 탐색",
+            "2. 이진 탐색",
+            "3. 트리 탐색"
+          ]
+        },
+        {
+          "title": "다. 계산 탐색",
+          "children": [
+            "1. 해싱(Hashing)",
+            "2. 오버플로우 처리 방법"
+          ]
+        },
+        "라. 외부 탐색법"
+      ]
+    },
+    {
+      "title": "6. 스트링 처리 알고리즘",
+      "children": [
+        "가. 스트링 탐색 알고리즘",
+        "나. 패턴매칭 알고리즘",
+        "다. 파일압축 알고리즘",
+        "라. 암호화 알고리즘"
+      ]
+    },
+    {
+      "title": "7. 기하 알고리즘",
+      "children": [
+        {
+          "title": "가. 기초적인 기하 알고리즘",
+          "children": [
+            "1. 두 선분의 교차 검사",
+            "2. 단순 폐쇄 경로 찾기",
+            "3. 점과 다각형의 상대 위치 검사"
+          ]
+        },
+        {
+          "title": "나. 볼록 껍질 찾기",
+          "children": [
+            "1. 단순한 방법",
+            "2. 짐꾸리기 알고리즘",
+            "3. 그레이엄의 볼록 껍질 구하는 알고리즘"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "8. NP- 완전 문제",
+      "children": [
+        "가. 기본개념",
+        {
+          "title": "나. NP- 완전성과 변환성(reducibility)",
+          "children": [
+            "1. 비결정론적 알고리즘",
+            "2. P와 NP의 정의"
+          ]
+        },
+        {
+          "title": "다. NP- 완전성과 증명",
+          "children": [
+            "1. 클릭크 판정 문제(CDP;clique decision problem)",
+            "2. 버텍스 커버 문제",
+            "3. 해밀토니언 사이클 문제",
+            "4. 추가의 NP- 완전 (NP- complete) 문제들"
+          ]
+        },
+        {
+          "title": "라. 근사(approximation) 알고리즘",
+          "children": [
+            "1. 버텍스 커버 문제",
+            "2. 0/1 배낭(knapsack) 문제"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "9. 병렬 알고리즘",
+      "children": [
+        "가. 기본개념",
+        {
+          "title": "나. 최소값 찾기",
+          "children": [
+            "1. 최소값 찾는 순차 알고리즘",
+            "2. 최소값 찾는 CREW PRAM 알고리즘",
+            "3. 최소값 찾는 최적 CREW PRAM 알고리즘",
+            "4. 최소값 찾는 CRCW PRAM 알고리즘"
+          ]
+        },
+        "다. 리스트 순위 부여",
+        "라. 접두부 부분합 계산",
+        "마. 행렬 곱셈",
+        "바. 병렬 합병 정렬"
+      ]
+    },
+    {
+      "title": "10. 특수한 알고리즘",
+      "children": [
+        {
+          "title": "가. 확률적 알고리즘",
+          "children": [
+            "1. 기본개념",
+            "2. 몬테카를로 알고리즘",
+            "3. 라스베이거스 알고리즘"
+          ]
+        },
+        {
+          "title": "나. 유전 알고리즘",
+          "children": [
+            "1. 기본개념",
+            "2. 후보해(chromosome)의 표현과 유전 연산자",
+            "3. 초기 해집단의 생성, 적응도 계산함수 및 매개변수",
+            "4. 유전 알고리즘 응용",
+            "5. 유사 알고리즘"
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "title": "시험 문제 예시",
-      "items": []
+      "items": [
+        {
+          "number": 1,
+          "domain": 1,
+          "question": "다음 정의가 나타내는 표기법은?",
+          "box": "정의: { f(n) | n ≥ n<sub>0</sub>인 모든 n에대해서 f(n) ≤ c g(n)을 만족하는 양의 상수 c, n<sub>0</sub>이 존재한다. }",
+          "choices": ["① Ω 표기법", "② Θ 표기법", "③ O 표기법", "④ β 표기법"],
+          "inline": true,
+          "answer": "③"
+        },
+        {
+          "number": 7,
+          "domain": 2,
+          "question": "다음 트리의 잎을 모두 쓰시오.",
+          "box": "<pre><code>      A\n     / \\\n    B   C\n   / \\ /\n  D  E F\n    /\n   G</code></pre>",
+          "answer": "D, G, F"
+        },
+        {
+          "number": 4,
+          "domain": 3,
+          "question": "욕심쟁이(greedy) 알고리즘으로 해결할 수 <u>없는</u> 것은?",
+          "choices": [
+            "① 최소 신장 나무 문제",
+            "② 단일 출발점 최단 경로 문제",
+            "③ 최적 이진 검색 나무 생성 문제",
+            "④ 후프만 (Huffman) 코드 생성 문제"
+          ],
+          "inline": true,
+          "answer": "③"
+        },
+        {
+          "number": 5,
+          "domain": 3,
+          "question": "다음 그래프를 깊이 우선 탐색으로 방문한 것은?",
+          "box": "<small>(※ 원본 PDF 4페이지 그래프 간선: A-B, A-C, A-D, A-G, B-C, B-E, C-F, E-F, F-G)</small>",
+          "choices": ["① ABCGDEF", "② ABECGFD", "③ AGFCBED", "④ AGFBECD"],
+          "inline": true,
+          "answer": "③"
+        },
+        {
+          "number": 6,
+          "domain": 3,
+          "question": "그래프의 순회(traversal)란 그래프의 모든 정점을 체계적으로 방문하는 것이다. 대표적인 그래프의 순회 방법을 2가지 쓰시오.",
+          "answer": "깊이 우선 탐색(DFS; Depth First Search), 너비우선 탐색(BFS; Breadth First Search)"
+        },
+        {
+          "number": 2,
+          "domain": 4,
+          "question": "알고리즘 중 부류가 다른것은?",
+          "choices": ["① Quick Sort", "② Graph Coloring", "③ Merge Sort", "④ Heap Sort"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 3,
+          "domain": 5,
+          "question": "탐색 방법 중에서 탐색 대상의 파일이 반드시 정렬될 필요가 <u>없는</u> 것은?",
+          "choices": [
+            "① 이진 검색 (binary search)",
+            "② 선형 검색 (linear search)",
+            "③ 보간 검색 (interpolation search)",
+            "④ 피보나치 검색(fibonacci search)"
+          ],
+          "inline": true,
+          "answer": "②"
+        }
+      ]
     }
   ]
 }
