@@ -413,3 +413,45 @@ footer {
   aside p.side-group { margin: 10px 0 2px; }
   ul.stage-list span.desc { margin-left: 0; width: 100%; }
 }
+
+/* 대영역 섹션 + 소속 기출문제 */
+section.domain-section {
+  padding: 6px 0 18px;
+  scroll-margin-top: 100px;
+}
+
+p.domain-q-head {
+  margin: 14px 0 2px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+span.q-source {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+aside details.side-sub span.side-count {
+  margin-left: 4px;
+  font-size: 0.75em;
+  color: var(--muted);
+}
+
+
+section.domain-section > h4 {
+  margin: 22px 0 6px;
+  padding: 6px 0 6px 10px;
+  font-size: 1rem;
+  border-left: 3px solid var(--primary);
+  background: var(--subtle);
+}
+
+section.domain-section > h4 .q-count {
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--muted);
+}

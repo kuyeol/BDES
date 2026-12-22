@@ -18,11 +18,37 @@ $data = Get-Content -Path $JsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $emptyTemplate = @'
 {
-  "domains": [],
+  "domains": [
+    {
+      "title": "1. 대영역 제목",
+      "children": [
+        {
+          "title": "가. 중영역 제목",
+          "children": [
+            "1. 소영역 제목"
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "title": "시험 문제 예시",
-      "items": []
+      "items": [
+        {
+          "number": 1,
+          "domain": 1,
+          "question": "문제 내용을 입력하세요.",
+          "choices": [
+            "① 보기 1",
+            "② 보기 2",
+            "③ 보기 3",
+            "④ 보기 4"
+          ],
+          "answer": "①",
+          "explanation": ""
+        }
+      ]
     }
   ]
 }

@@ -1,9 +1,130 @@
 {
-  "domains": [],
+  "domains": [
+    {
+      "title": "1. 컴퓨터와 디지털 논리회로",
+      "children": [
+        "가. 디지털 시스템",
+        "나. 컴퓨터의 구성"
+      ]
+    },
+    {
+      "title": "2. 데이터 표현",
+      "children": [
+        "가. 수치데이터",
+        "나. 디지털 코드"
+      ]
+    },
+    {
+      "title": "3. 부울대수와 논리게이트",
+      "children": [
+        "가. 논리연산과 논리게이트",
+        "나. 부울대수",
+        "다. 부울함수의 정규형 및 표준형",
+        "라. 집적회로"
+      ]
+    },
+    {
+      "title": "4. 부울함수의 간소화 및 구현",
+      "children": [
+        "가. 개요",
+        "나. 도표방법",
+        "다. NAND 게이트와 NOR 게이트"
+      ]
+    },
+    {
+      "title": "5. 조합논리회로",
+      "children": [
+        "가. 개요",
+        "나. 조합논리회로의 분석과 설계",
+        "다. 기본 연산회로",
+        "라. 여러가지 조합논리회로",
+        "마. MSI를 이용한 조합논리회로"
+      ]
+    },
+    {
+      "title": "6. 순서논리회로",
+      "children": [
+        "가. 개요",
+        "나. 플립플롭",
+        "다. 플립플롭의 트리거링",
+        "라. 순서논리회로의 이해와 응용",
+        "마. 레지스터와 카운터"
+      ]
+    },
+    {
+      "title": "7. 기억장치와 PLD",
+      "children": [
+        "가. 개요",
+        "나. RAM",
+        "다. ROM",
+        "라. PLD",
+        "마. HDL"
+      ]
+    }
+  ],
   "sections": [
     {
       "title": "시험 문제 예시",
-      "items": []
+      "items": [
+        {
+          "number": 1,
+          "domain": 2,
+          "question": "10진법 한 자리를 나타내기 위해서 필요한 2진수 자릿수는?",
+          "choices": ["① 2 비트", "② 4 비트", "③ 8 비트", "④ 10 비트"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 2,
+          "domain": 3,
+          "question": "부울대수에 의한 등식으로 적합하지 <u>않은</u> 것은?",
+          "choices": [
+            "① $(x+y')' = x'y$",
+            "② $(xy') = x + y'$",
+            "③ $x + xy + xy'z = x$",
+            "④ $x(y+z) = xy + xz$"
+          ],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 3,
+          "domain": 4,
+          "question": "다음 카르노 도표를 간소화한 결과로 적합한 것은?",
+          "box": "<table><thead><tr><th>WX \\ YZ</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead><tbody><tr><th>00</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th>01</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>11</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>10</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>",
+          "choices": [
+            "① $F = X + Z$",
+            "② $F = \\overline{X} + Z$",
+            "③ $F = \\overline{X} + \\overline{Y}$",
+            "④ $F = X + Y + \\overline{Z}$"
+          ],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 4,
+          "domain": 4,
+          "question": "다음 논리회로를 간소화하여 다시 설계하면?",
+          "box": "<small>(※ 원본 PDF 3페이지 회로도 그림 문항: 입력 A, B → 출력 Y)</small>",
+          "choices": [
+            "① NAND 게이트",
+            "② NOR 게이트",
+            "③ AND 게이트",
+            "④ OR 게이트"
+          ],
+          "inline": true,
+          "answer": "④"
+        },
+        {
+          "number": 5,
+          "domain": 6,
+          "question": "입력 101010이 다음 상태도에 주어진다, 초기 상태를 $S_0$라고 가정하고 출력을 구하면?",
+          "box": "<table><thead><tr><th>현재 상태</th><th>입력 0 (다음상태/출력)</th><th>입력 1 (다음상태/출력)</th></tr></thead><tbody><tr><td>$S_0$</td><td>$S_1$ / 1</td><td>$S_0$ / 1</td></tr><tr><td>$S_1$</td><td>$S_2$ / 1</td><td>$S_1$ / 0</td></tr><tr><td>$S_2$</td><td>$S_0$ / 0</td><td>$S_2$ / 0</td></tr></tbody></table>",
+          "choices": ["① 110100", "② 100110", "③ 010011", "④ 011010"],
+          "inline": true,
+          "answer": "①"
+        }
+      ]
     }
   ]
 }

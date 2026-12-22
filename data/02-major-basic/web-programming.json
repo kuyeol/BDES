@@ -1,9 +1,252 @@
 {
-  "domains": [],
+  "domains": [
+    {
+      "title": "1. 웹프로그래밍 개요",
+      "children": [
+        "가. 웹 소개",
+        {
+          "title": "나. 웹 구성요소",
+          "children": [
+            "1. 웹 클라이언트",
+            "2. 웹 서버"
+          ]
+        },
+        {
+          "title": "다. 웹 프로토콜(HTTP)",
+          "children": [
+            "3. 요청(request) 메시지",
+            "4. 응답(response) 메시지"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. 웹프로그래밍 언어 개요",
+      "children": [
+        "가. HTML 개요",
+        "나. CSS 개요",
+        "다. JavaScript 개요",
+        "라. JSP 개요",
+        "마. 기타 언어"
+      ]
+    },
+    {
+      "title": "3. HTML",
+      "children": [
+        {
+          "title": "가. HTML 기본 태그",
+          "children": [
+            "1. 단락과 텍스트 태그",
+            "2. 링크 달기",
+            "3. 목록과 표 작성하기"
+          ]
+        },
+        {
+          "title": "나. HTML 멀티미디어 태그",
+          "children": [
+            "1. 이미지 넣기",
+            "2. 오디오 넣기",
+            "3. 비디오 넣기",
+            "4. 객체 포함하기"
+          ]
+        },
+        {
+          "title": "다. HTML 입력 양식(form)",
+          "children": [
+            "1. 입력양식의 작동방식 (get방식, post방식)",
+            "2. 입력양식 태그 (form, input, select 등)"
+          ]
+        },
+        {
+          "title": "라. HTML 문서 구조화",
+          "children": [
+            "1. 문서 구조화 태그 - header, nav, section 등",
+            "2. 문서 구조화하기"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. CSS",
+      "children": [
+        {
+          "title": "가. CSS 기본 문법",
+          "children": [
+            "1. CSS 기본문법",
+            "2. 선택자의 종류",
+            "3. 스타일 적용 순서"
+          ]
+        },
+        {
+          "title": "나. CSS 속성",
+          "children": [
+            "1. 크기 및 색상 단위",
+            "2. 가시 속성 - display, visibility, opacity 등",
+            "3. 박스 속성 - width, height, margin, padding 등",
+            "4. 테두리 속성",
+            "5. 배경 속성",
+            "6. 폰트 속성",
+            "7. 위치 및 float 속성 - position, z- index, overflow등",
+            "8. 기타 속성"
+          ]
+        },
+        {
+          "title": "다. CSS 박스모델과 레이아웃",
+          "children": [
+            "1. 박스모델 개념",
+            "2. 블록 요소와 인라인 요소",
+            "3. 요소위치 및 크기 정하기",
+            "4. 레이아웃 설정하기 - div, header, nav 등을 사용하여 레이아웃 설정하기"
+          ]
+        },
+        {
+          "title": "라. CSS 애니메이션과 기타효과",
+          "children": [
+            "1. 전환하기(transition)",
+            "2. 좌표변환(transform)",
+            "3. 애니메이션(animation)"
+          ]
+        },
+        "마. 반응형 웹 작성하기"
+      ]
+    },
+    {
+      "title": "5. JavaScript",
+      "children": [
+        {
+          "title": "가. 자료형과 변수",
+          "children": [
+            "1. 기본 자료형",
+            "2. 변수 선언",
+            "3. 문자열 사용"
+          ]
+        },
+        {
+          "title": "나. 제어문",
+          "children": [
+            "1. 조건문 if, switch, 삼항연산자 등",
+            "2. 반복문 while, do~while, for, for in 등"
+          ]
+        },
+        {
+          "title": "다. 함수",
+          "children": [
+            "1. 일반함수",
+            "2. 익명함수",
+            "3. 매개변수와 리턴값",
+            "4. 가변 인자 함수",
+            "5. 콜백함수와 클로저",
+            "6. 기본 내장함수, prompt, alert 등"
+          ]
+        },
+        {
+          "title": "라. 객체",
+          "children": [
+            "1. 객체 선언하기",
+            "2. 속성과 메소드",
+            "3. 객체 속성 추가와 제거",
+            "4. 객체 생성과 생성자함수",
+            "5. 기본 내장객체"
+          ]
+        },
+        {
+          "title": "마. 브라우저 객체 모델",
+          "children": [
+            "1. 브라우저 객체 모델 개요",
+            "2. window 객체",
+            "3. screen 객체",
+            "4. location 객체",
+            "5. navigator 객체"
+          ]
+        },
+        {
+          "title": "바. 문서 객체 모델(DOM)",
+          "children": [
+            "1. 문서 객체 모델 개요",
+            "2. document 객체",
+            "3. document 객체 내용 변경",
+            "4. document 객체 스타일 조작"
+          ]
+        },
+        {
+          "title": "사. 이벤트",
+          "children": [
+            "1. 이벤트 개요",
+            "2. 고전 이벤트모델과 표준 이벤트 모델",
+            "3. 마우스 이벤트",
+            "4. 키보드 이벤트",
+            "5. 입력양식 이벤트",
+            "6. 기타 이벤트"
+          ]
+        },
+        {
+          "title": "아. 예외 처리",
+          "children": [
+            "1. 예외 처리 개념",
+            "2. try- catch, throw 구문",
+            "3. exception 객체"
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "title": "시험 문제 예시",
-      "items": []
+      "items": [
+        {
+          "number": 1,
+          "domain": 3,
+          "question": "각 선택 항목을 지정하기 위해 빈칸에 들어갈 태그로 알맞은 것은?",
+          "box": "<pre><code>&lt;select&gt;\n  &lt;(     )&gt; 한식 &lt;/(     )&gt;\n  &lt;(     )&gt; 중식 &lt;/(     )&gt;\n  &lt;(     )&gt; 일식 &lt;/(     )&gt;\n&lt;/select&gt;</code></pre>",
+          "choices": ["① li", "② td", "③ item", "④ option"],
+          "inline": true,
+          "answer": "④"
+        },
+        {
+          "number": 2,
+          "domain": 4,
+          "question": "다음 CSS 예에서 사용된 선택자의 종류는?",
+          "box": "<pre><code>#header { width: 600px; margin: 0 auto; }</code></pre>",
+          "choices": ["① 태그 선택자", "② 아이디 선택자", "③ 클래스 선택자", "④ 전체 선택자"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 3,
+          "domain": 4,
+          "question": "h1 태그 위로 마우스 커서가 올라갈 때, color 속성을 red로 적용하려한다. 빈칸에 들어갈 단어로 알맞은 것은?",
+          "box": "<pre><code>h1:(_____) { color : red; }</code></pre>",
+          "choices": ["① active", "② hover", "③ focus", "④ enabled"],
+          "inline": true,
+          "answer": "②"
+        },
+        {
+          "number": 4,
+          "domain": 5,
+          "question": "다음 중 JavaScript의 문자열로 올바르지 <u>않은</u> 것은?",
+          "choices": [
+            "① ' ABC'",
+            "② \" ABC\"",
+            "③ \" 점수는 ' 100점' 이다\"",
+            "④ \" 점수는 \" 100점\" 이다\""
+          ],
+          "inline": true,
+          "answer": "④"
+        },
+        {
+          "number": 5,
+          "domain": 5,
+          "question": "다음 중 JavaScript 객체선언으로 올바른 것은?",
+          "choices": [
+            "① var customer = { 이름:' 홍길동' , 나이: 23 };",
+            "② var customer = { 이름=' 홍길동' , 나이= 23 };",
+            "③ var customer = [ 이름:' 홍길동' , 나이: 23 ];",
+            "④ var customer = [ 이름=' 홍길동' , 나이= 23 ];"
+          ],
+          "answer": "①"
+        }
+      ]
     }
   ]
 }

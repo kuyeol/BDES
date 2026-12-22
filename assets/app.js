@@ -8,7 +8,8 @@
   const toggleAnswersBtn = document.getElementById('toggleAnswersBtn');
 
   let curriculum = null;
-  const subjectCache = new Map(); // "stageId/slug" -> data | null
+  let currentViewKey = '';
+  const subjectCache = new Map();
 
   // ---------- 다크 모드 ----------
   function applyTheme(dark) {
@@ -45,29 +46,21 @@
     if (e.target.tagName === 'DETAILS') syncAnswerBtn();
   }, true);
 
-  // ---------- KaTeX 수식 렌더링 ----------
+  // ---------- KaTeX ----------
   function renderMath() {
-    if (typeof window.renderMathInElement === 'function') {
-      window.renderMathInElement(mainEl, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
-    } else {
-      window.addEventListener('load', () => {
-        if (typeof window.renderMathInElement === 'function') {
-          window.renderMathInElement(mainEl, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false
-          });
-        }
-      }, { once: true });
-    }
+    const run = () => {
+      if (typeof window.renderMathInElement === 'function') {
+        window.renderMathInElement(mainEl, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    };
+    if (typeof window.renderMathInElement === 'function') run();
+    else window.addEventListener('load', run, { once: true });
   }
 
   // ---------- 데이터 로더 ----------
@@ -89,9 +82,7 @@
   async function preloadStageSubjects(stage) {
     const tasks = [];
     for (const p of stage.periods || []) {
-      for (const s of p.subjects || []) {
-        tasks.push(loadSubjectData(stage.id, s.slug));
-      }
+      for (const s of p.subjects || []) tasks.push(loadSubjectData(stage.id, s.slug));
     }
     await Promise.all(tasks);
   }
@@ -118,35 +109,38 @@
     return null;
   }
 
-  function buildDomainQuestionMap(sections, domains) {
-    const map = {};
-    let qIndex = 0;
+  // sections[]의 항목들을 domain 번호별로 분류
+  function groupByDomain(sections, domains) {
+    const byDomain = {};
+    const unassignedSections = [];
+
     for (const sec of sections || []) {
+      const unassignedItems = [];
       for (const item of sec.items || []) {
-        if (item.type === 'passage') continue;
-        qIndex++;
+        const enriched = { ...item, _source: item.source || sec.title || '' };
         const resolved = resolveDomain(item.domain, domains);
         if (resolved) {
-          (map[resolved.index] ||= []).push({
-            id: `q-${qIndex}`,
-            label: item.number ?? qIndex
-          });
+          (byDomain[resolved.index] ||= []).push(enriched);
+        } else {
+          unassignedItems.push(enriched);
         }
       }
+      if (unassignedItems.length > 0) {
+        unassignedSections.push({ title: sec.title || '', items: unassignedItems });
+      }
     }
-    return map;
+    return { byDomain, unassignedSections };
   }
 
   // ---------- 공통 네비바 / 사이드바 ----------
   function renderTopNav(active) {
-    const links = [
+    topNavEl.innerHTML = [
       `<a href="#/" class="${active === 'home' ? 'active' : ''}">홈</a>`,
       `<a href="#/schedule" class="${active === 'schedule' ? 'active' : ''}">시험 일정</a>`,
       ...curriculum.stages.map(st =>
           `<a href="#/${st.id}" class="${active === st.id ? 'active' : ''}">${st.title}</a>`
       )
-    ];
-    topNavEl.innerHTML = links.join('');
+    ].join('');
   }
 
   function renderSidebar(stage, activeSlug) {
@@ -166,16 +160,19 @@
         const ready = Boolean(sub.ready || hasContent(subData));
 
         if (hasContent(subData)) {
-          const openAttr = isActive ? ' open' : '';
-          out.push(`<details class="side-sub${isActive ? ' active' : ''}"${openAttr}>`);
+          const domains = subData.domains || [];
+          const { byDomain, unassignedSections } = groupByDomain(subData.sections || [], domains);
+          out.push(`<details class="side-sub${isActive ? ' active' : ''}"${isActive ? ' open' : ''}>`);
           out.push(`<summary>${sub.name}</summary>`);
           out.push(`<a href="${baseHash}">전체 보기</a>`);
-          (subData.domains || []).forEach((d, i) => {
+          domains.forEach((d, i) => {
             const title = typeof d === 'string' ? d : d.title;
-            out.push(`<a href="${baseHash}/domain-${i + 1}">${title}</a>`);
+            const qCnt = (byDomain[i + 1] || []).filter(x => x.type !== 'passage').length;
+            const cntHtml = qCnt > 0 ? `<span class="side-count">(${qCnt})</span>` : '';
+            out.push(`<a href="${baseHash}/domain-${i + 1}">${title}${cntHtml}</a>`);
           });
-          (subData.sections || []).forEach((sec, i) => {
-            if (sec.title) out.push(`<a href="${baseHash}/sec-${i + 1}">${sec.title}</a>`);
+          unassignedSections.forEach((sec, i) => {
+            if (sec.title) out.push(`<a href="${baseHash}/unassigned-${i + 1}">${sec.title}</a>`);
           });
           out.push(`</details>`);
         } else {
@@ -323,7 +320,7 @@
     mainEl.innerHTML = `
       <p class="breadcrumb"><a href="#/">홈</a> &gt; ${stage.title}</p>
       <h2>${heading}</h2>
-      <p class="muted">왼쪽 사이드바에서 과목을 클릭하면 대영역과 섹션이 펼쳐집니다.</p>
+      <p class="muted">왼쪽 사이드바에서 과목을 클릭하면 대영역 목록이 펼쳐지며, 해당 영역의 범위와 기출문제로 바로 이동합니다.</p>
       <h3>선택 과목</h3>
       <ul class="subject-index">${list.join('')}</ul>
       <h3>과정별 학습 메모</h3>
@@ -331,22 +328,70 @@
     `;
     syncAnswerBtn();
   }
-
-  function renderTree(nodes, depth = 0, qMap = {}) {
-    return nodes.map((node, i) => {
-      const idAttr = depth === 0 ? ` id="domain-${i + 1}"` : '';
-      const qLinks = depth === 0 && qMap[i + 1]
-          ? `<span class="domain-q-links">문제:${qMap[i + 1].map(q => `<a href="${q.href}">${q.label}</a>`).join('')}</span>`
-          : '';
-
-      if (typeof node === 'string') {
-        return `<li${idAttr}>${node}${qLinks}</li>`;
-      }
-      const title = depth === 0 ? `<strong>${node.title}</strong>${qLinks}` : node.title;
+  function renderFullTree(nodes, depth = 0) {
+    return nodes.map(node => {
+      if (typeof node === 'string') return `<li>${node}</li>`;
+      const title = depth === 0 ? `<strong>${node.title}</strong>` : node.title;
       const children = node.children?.length
-          ? `<ul>${renderTree(node.children, depth + 1, qMap)}</ul>`
+          ? `<ul>${renderFullTree(node.children, depth + 1)}</ul>`
           : '';
-      return `<li${idAttr}>${title}${children}</li>`;
+      return `<li>${title}${children}</li>`;
+    }).join('');
+  }
+  function renderSubTree(nodes) {
+    return nodes.map(node => {
+      if (typeof node === 'string') return `<li>${node}</li>`;
+      const children = node.children?.length ? `<ul>${renderSubTree(node.children)}</ul>` : '';
+      return `<li>${node.title}${children}</li>`;
+    }).join('');
+  }
+
+  function renderItems(items, state) {
+    return items.map(item => {
+      if (item.type === 'passage') {
+        const label = item.label ? `<p class="group-label">${item.label}</p>` : '';
+        const blocks = (item.blocks || []).map(b => `
+          <div class="passage">
+            ${b.title ? `<p><strong>${b.title}</strong></p>` : ''}
+            ${b.text ? `<p>${b.text}</p>` : ''}
+            ${b.cite ? `<p class="cite">${b.cite}</p>` : ''}
+          </div>
+        `).join('');
+        return label + blocks;
+      }
+
+      state.qIndex++;
+      const qi = state.qIndex;
+      const num = item.number !== undefined ? `${item.number}. ` : '';
+      const ans = item.answer ? String(item.answer).trim() : '';
+      if (ans) state.gradable++;
+
+      const srcHtml = item._source ? `<span class="q-source">[${item._source}]</span>` : '';
+
+      const choicesHtml = item.choices?.length
+          ? `<ol class="choices${item.inline ? ' inline' : ''}">${
+              item.choices.map((ch, ci) => {
+                const m = String(ch).trim().match(/^([①②③④⑤])/);
+                const val = m ? m[1] : String(ci + 1);
+                return `<li><label><input type="radio" name="q-${qi}" value="${val}" /><span>${ch}</span></label></li>`;
+              }).join('')
+          }</ol>`
+          : '';
+
+      const detHtml = ans
+          ? `<details><summary>정답 보기</summary><strong>[정답] ${ans}</strong>${item.explanation ? ` ${item.explanation}` : ''}</details>`
+          : '';
+
+      return `
+        <article class="question" id="q-${qi}"${ans ? ` data-answer="${ans}"` : ''}>
+          ${srcHtml}
+          <p>${num}${item.question}<span class="q-feedback"></span></p>
+          ${item.math ? `<div class="math-block">${item.math}</div>` : ''}
+          ${item.box ? `<div class="q-box">${item.box}</div>` : ''}
+          ${choicesHtml}
+          ${detHtml}
+        </article>
+      `;
     }).join('');
   }
 
@@ -357,73 +402,45 @@
     renderSidebar(stage, sub.slug);
     document.title = `${sub.name} - ${stage.title}`;
 
-    const baseHash = `#/${stage.id}/${sub.slug}`;
     const domains = subData?.domains || [];
     const sections = subData?.sections || [];
+    const { byDomain, unassignedSections } = groupByDomain(sections, domains);
+    const state = { qIndex: 0, gradable: 0 };
 
-    const qMap = buildDomainQuestionMap(sections, domains);
-    Object.values(qMap).forEach(arr => arr.forEach(q => (q.href = `${baseHash}/${q.id}`)));
+      const treeHtml = domains.length
+          ? `<h3>영역 구조</h3><ul class="tree">${renderFullTree(domains)}</ul>`
+          : `<h3>영역 구조</h3><p class="muted">작성 예정</p>`;
 
-    const domainHtml = domains.length
-        ? `<h3>영역 구조</h3><ul class="tree">${renderTree(domains, 0, qMap)}</ul>`
-        : `<h3>영역 구조</h3><p class="muted">작성 예정</p>`;
+      // 2. 하단: 대영역별 문제 섹션 (사이드바 #domain-N이 여기로 이동)
+      const questionBlocks = domains.map((d, i) => {
+          const idx = i + 1;
+          const title = typeof d === 'string' ? d : d.title;
+          const dItems = byDomain[idx] || [];
+          const qCount = dItems.filter(x => x.type !== 'passage').length;
+          const bodyHtml = dItems.length
+              ? renderItems(dItems, state)
+              : `<p class="muted">등록된 문제가 없습니다.</p>`;
 
-    let qIndex = 0;
-    let gradable = 0;
-    const secHtml = sections.map((sec, si) => {
-      const titleHtml = sec.title ? `<h3 id="sec-${si + 1}">${sec.title}</h3>` : '';
-      const itemsHtml = (sec.items || []).map(item => {
-        if (item.type === 'passage') {
-          const label = item.label ? `<p class="group-label">${item.label}</p>` : '';
-          const blocks = (item.blocks || []).map(b => `
-            <div class="passage">
-              ${b.title ? `<p><strong>${b.title}</strong></p>` : ''}
-              ${b.text ? `<p>${b.text}</p>` : ''}
-              ${b.cite ? `<p class="cite">${b.cite}</p>` : ''}
-            </div>
-          `).join('');
-          return label + blocks;
-        }
-
-        qIndex++;
-        const num = item.number !== undefined ? `${item.number}. ` : '';
-        const ans = item.answer ? String(item.answer).trim() : '';
-        if (ans) gradable++;
-
-        const resolved = resolveDomain(item.domain, domains);
-        const domainLink = resolved
-            ? `<a class="q-domain" href="${baseHash}/domain-${resolved.index}">${resolved.title} →</a>`
-            : '';
-
-        const choicesHtml = item.choices?.length
-            ? `<ol class="choices${item.inline ? ' inline' : ''}">${
-                item.choices.map((ch, ci) => {
-                  const m = String(ch).trim().match(/^([①②③④⑤])/);
-                  const val = m ? m[1] : String(ci + 1);
-                  return `<li><label><input type="radio" name="q-${qIndex}" value="${val}" /><span>${ch}</span></label></li>`;
-                }).join('')
-            }</ol>`
-            : '';
-
-        const detHtml = ans
-            ? `<details><summary>정답 보기</summary><strong>[정답] ${ans}</strong>${item.explanation ? ` ${item.explanation}` : ''}</details>`
-            : '';
-
-        return `
-          <article class="question" id="q-${qIndex}"${ans ? ` data-answer="${ans}"` : ''}>
-            ${domainLink}
-            <p>${num}${item.question}<span class="q-feedback"></span></p>
-            ${item.math ? `<div class="math-block">${item.math}</div>` : ''}
-            ${item.box ? `<div class="q-box">${item.box}</div>` : ''}
-            ${choicesHtml}
-            ${detHtml}
-          </article>
-        `;
+          return `
+        <section class="domain-section" id="domain-${idx}">
+          <h4>${title} <span class="q-count">(${qCount}문항)</span></h4>
+          ${bodyHtml}
+        </section>
+      `;
       }).join('');
-      return titleHtml + itemsHtml;
-    }).join('');
 
-    const quizBar = gradable > 0 ? `
+      const unassignedHtml = unassignedSections.map((sec, i) => `
+      <section class="domain-section" id="unassigned-${i + 1}">
+        ${sec.title ? `<h4>${sec.title}</h4>` : ''}
+        ${renderItems(sec.items, state)}
+      </section>
+    `).join('');
+
+      const questionsAreaHtml = (domains.length || unassignedSections.length)
+          ? `<h3>기출 / 예시 문제</h3>${questionBlocks}${unassignedHtml}`
+          : `<h3>기출 / 예시 문제</h3><p class="muted">작성 예정</p>`;
+
+      const quizBar = state.gradable > 0 ? `
       <div class="quiz-bar">
         <button id="gradeQuizBtn" class="primary" type="button">결과 보기</button>
         <button id="resetQuizBtn" type="button">다시 풀기</button>
@@ -431,11 +448,12 @@
       </div>
     ` : '';
 
-    mainEl.innerHTML = `
+      mainEl.innerHTML = `
       <p class="breadcrumb"><a href="#/">홈</a> &gt; <a href="#/${stage.id}">${stage.title}</a> &gt; ${sub.name}</p>
       <h2>${sub.name}</h2>
-      ${domainHtml}
-      ${sections.length ? secHtml + quizBar : '<h3>시험 문제 예시</h3><p class="muted">작성 예정</p>'}
+      ${treeHtml}
+      ${questionsAreaHtml}
+      ${quizBar}
     `;
 
     bindQuiz();
@@ -512,25 +530,47 @@
     });
   }
 
-  // ---------- 라우터 ----------
+  // ---------- 라우터 (같은 페이지 내 앵커 이동 시 체크 상태 유지) ----------
   async function route() {
     if (!curriculum) return;
     const raw = location.hash.replace(/^#\/?/, '');
     const parts = raw ? raw.split('/').filter(Boolean) : [];
 
-    if (parts.length === 0) return renderHome();
-    if (parts[0] === 'schedule') return renderSchedule(parts[1] || null);
+    if (parts.length === 0) {
+      currentViewKey = 'home';
+      return renderHome();
+    }
+    if (parts[0] === 'schedule') {
+      const anchor = parts[1] || null;
+      if (currentViewKey === 'schedule') return scrollToAnchor(anchor);
+      currentViewKey = 'schedule';
+      return renderSchedule(anchor);
+    }
 
     const stage = curriculum.stages.find(s => s.id === parts[0]);
-    if (!stage) return renderHome();
+    if (!stage) {
+      currentViewKey = 'home';
+      return renderHome();
+    }
 
-    if (parts.length === 1) return renderStageOverview(stage);
+    if (parts.length === 1) {
+      currentViewKey = stage.id;
+      return renderStageOverview(stage);
+    }
 
-    const allSubjects = stage.periods.flatMap(p => p.subjects || []);
-    const sub = allSubjects.find(s => s.slug === parts[1]);
-    if (!sub) return renderStageOverview(stage);
+    const sub = stage.periods.flatMap(p => p.subjects || []).find(s => s.slug === parts[1]);
+    if (!sub) {
+      currentViewKey = stage.id;
+      return renderStageOverview(stage);
+    }
 
-    return renderSubject(stage, sub, parts[2] || null);
+    const viewKey = `${stage.id}/${sub.slug}`;
+    const anchor = parts[2] || null;
+    if (currentViewKey === viewKey) {
+      return scrollToAnchor(anchor);
+    }
+    currentViewKey = viewKey;
+    return renderSubject(stage, sub, anchor);
   }
 
   // ---------- 시작 ----------
