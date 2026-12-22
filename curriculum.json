@@ -1,0 +1,247 @@
+{
+  "siteTitle": "독학학위제 학습 노트",
+  "major": "컴퓨터공학",
+  "scheduleYear": "2026년도 시험일정",
+  "footer": "독학학위제 컴퓨터공학 학습 노트",
+  "stages": [
+
+    {
+      "schedule": {
+        "label": "교양과정 인정시험",
+        "apply": "1/20(화) 10:00 ~ 1/27(화) 17:00",
+        "ticket": "2/27(금) 10:00",
+        "examDate": "3/8(일)",
+        "result": "3/30(월) 10:00"
+      },
+      "id": "01-general",
+      "step": "1과정",
+      "title": "교양과정 인정시험",
+      "shortDesc": "5과목 합격 (필수 3, 선택 2)",
+      "admission": "1교시 - 시험시작 20분 전, 2~4교시 - 시험 시작 15분 전",
+      "passCriteria": [
+        "5과목 합격 (필수 3과목, 선택 2과목)"
+      ],
+      "layout": "rows",
+      "footnote": "※ 밑줄 친 시험과목은 아래와 같이 과목명을 변경한 것으로, 종전과목과 변경과목의 중복합격 인정 불가 (국민윤리→현대사회와윤리, 철학개론→철학의이해, 자연과학개론→자연과학의이해, 초급통계학→기초통계학, 전산개론→컴퓨터의이해)",
+      "periods": [
+        {
+          "label": "1교시 (필수)",
+          "time": "09:00 ~ 10:40",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "korean", "name": "국어", "ready": true },
+            { "slug": "history", "name": "국사", "ready": true }
+          ]
+        },
+        {
+          "label": "2교시 (필수)",
+          "time": "11:10 ~ 12:00",
+          "duration": "50분",
+          "note": "외국어 (영어, 독일어, 프랑스어, 중국어, 일본어 중 택1과목)",
+          "subjects": [
+            { "slug": "english", "name": "영어", "ready": true }
+          ]
+        },
+        {
+          "label": "(중식)",
+          "time": "12:00 ~ 12:50",
+          "duration": "50분",
+          "isBreak": true,
+          "subjects": []
+        },
+        {
+          "label": "3교시 (선택)",
+          "time": "13:10 ~ 14:50",
+          "duration": "100분",
+          "note": "아래 과목 중 택2과목",
+          "subjects": [
+            { "slug": "psychology", "name": "심리학개론", "ready": true },
+            { "slug": "general-math", "name": "일반수학", "ready": true, "math": true }
+          ]
+        }
+      ]
+    },
+    {
+      "schedule": {
+        "label": "전공기초과정 인정시험",
+        "apply": "4/21(화) 10:00 ~ 4/28(화) 17:00",
+        "ticket": "5/22(금) 10:00",
+        "examDate": "5/31(일)",
+        "result": "6/22(월) 10:00"
+      },
+      "id": "02-major-basic",
+      "step": "2과정",
+      "title": "전공기초과정 인정시험",
+      "shortDesc": "컴퓨터공학 8과목 중 6과목 이상 합격",
+      "admission": "1교시 - 시험시작 20분 전, 2~4교시 - 시험 시작 15분 전",
+      "passCriteria": [
+        "6과목 이상 합격"
+      ],
+      "layout": "columns",
+      "periods": [
+        {
+          "label": "1교시",
+          "time": "09:00 ~ 10:40",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "logic-circuit", "name": "논리회로" },
+            { "slug": "c-programming", "name": "C프로그래밍" }
+          ]
+        },
+        {
+          "label": "2교시",
+          "time": "11:10 ~ 12:50",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "data-structure", "name": "자료구조" },
+            { "slug": "machine-learning", "name": "머신러닝", "math": true }
+          ]
+        },
+        {
+          "label": "(중식)",
+          "time": "12:50 ~ 13:40",
+          "duration": "50분",
+          "isBreak": true,
+          "subjects": []
+        },
+        {
+          "label": "3교시",
+          "time": "14:00 ~ 15:40",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "web-programming", "name": "웹프로그래밍" },
+            { "slug": "computer-architecture", "name": "컴퓨터구조" }
+          ]
+        },
+        {
+          "label": "4교시",
+          "time": "16:10 ~ 17:50",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "operating-system", "name": "운영체제" },
+            { "slug": "discrete-math", "name": "이산수학", "math": true }
+          ]
+        }
+      ]
+    },
+    {
+      "schedule": {
+        "label": "전공심화과정 인정시험",
+        "apply": "6/30(화) 10:00 ~ 7/7(화) 17:00",
+        "ticket": "7/31(금) 10:00",
+        "examDate": "8/9(일)",
+        "result": "9/7(월) 10:00"
+      },
+      "id": "03-major-advanced",
+      "step": "3과정",
+      "title": "전공심화과정 인정시험",
+      "shortDesc": "컴퓨터공학 8과목 중 6과목 이상 합격",
+      "admission": "1교시 - 시험시작 20분 전, 2~4교시 - 시험 시작 15분 전",
+      "passCriteria": [
+        "6과목 이상 합격"
+      ],
+      "layout": "columns",
+      "periods": [
+        {
+          "label": "1교시",
+          "time": "09:00 ~ 10:40",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "deep-learning", "name": "딥러닝", "math": true },
+            { "slug": "computer-network", "name": "컴퓨터네트워크" }
+          ]
+        },
+        {
+          "label": "2교시",
+          "time": "11:10 ~ 12:50",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "embedded-system", "name": "임베디드시스템" },
+            { "slug": "software-engineering", "name": "소프트웨어공학" }
+          ]
+        },
+        {
+          "label": "(중식)",
+          "time": "12:50 ~ 13:40",
+          "duration": "50분",
+          "isBreak": true,
+          "subjects": []
+        },
+        {
+          "label": "3교시",
+          "time": "14:00 ~ 15:40",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "programming-language", "name": "프로그래밍언어론" },
+            { "slug": "information-security", "name": "정보보호" }
+          ]
+        },
+        {
+          "label": "4교시",
+          "time": "16:10 ~ 17:50",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "computer-graphics", "name": "컴퓨터그래픽스", "math": true },
+            { "slug": "oop", "name": "객체지향프로그래밍" }
+          ]
+        }
+      ]
+    },
+    {
+      "schedule": {
+        "label": "학위취득 인정시험",
+        "apply": "9/22(화) 10:00 ~ 9/29(화) 17:00",
+        "ticket": "10/23(금) 10:00",
+        "examDate": "11/1(일)",
+        "result": "11/30(월) 10:00"
+      },
+      "id": "04-comprehensive",
+      "step": "4과정",
+      "title": "학위취득 종합시험",
+      "shortDesc": "교양 2 + 전공 4 (총점/과목별 합격제)",
+      "admission": "1교시 - 시험시작 20분 전, 2~3교시 - 시험 시작 15분 전",
+      "passCriteria": [
+        "가. 총점합격제: 총점(600점)의 60퍼센트 이상 득점(360점) 시 합격",
+        "나. 과목별합격제: 전 과목(교양2, 전공4) 60점 이상 득점하면 합격"
+      ],
+      "layout": "columns",
+      "periods": [
+        {
+          "label": "1교시",
+          "time": "09:00 ~ 10:40",
+          "duration": "100분",
+          "note": "국어, 국사, 외국어 중 택2 과목 (외국어: 실용영어, 실용독일어, 실용프랑스어, 실용중국어, 실용일본어 중 택1)",
+          "subjects": [
+            { "slug": "korean", "name": "국어", "ready": true },
+            { "slug": "practical-english", "name": "실용영어" }
+          ]
+        },
+        {
+          "label": "2교시",
+          "time": "11:10 ~ 12:50",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "algorithm", "name": "알고리즘", "math": true },
+            { "slug": "integrated-system", "name": "통합컴퓨터시스템" }
+          ]
+        },
+        {
+          "label": "(중식)",
+          "time": "12:50 ~ 13:40",
+          "duration": "50분",
+          "isBreak": true,
+          "subjects": []
+        },
+        {
+          "label": "3교시",
+          "time": "14:00 ~ 15:40",
+          "duration": "100분",
+          "subjects": [
+            { "slug": "integrated-programming", "name": "통합프로그래밍" },
+            { "slug": "database", "name": "데이터베이스" }
+          ]
+        }
+      ]
+    }
+  ]
+}

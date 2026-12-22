@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일반수학 - 교양과정 인정시험</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</head>
+<body class="with-sidebar">
+  <header>
+    <a class="site-title" href="../index.html">독학학위제 학습 노트 <small>컴퓨터공학</small></a>
+    <button id="toggleAnswersBtn" type="button">정답 펼치기</button>
+    <button id="themeBtn" type="button">다크</button>
+    <nav aria-label="과정 선택">
+      <a href="../index.html">홈</a>
+      <a href="../schedule.html">시험 일정</a>
+      <a href="../01-general/index.html" class="active">교양과정 인정시험</a>
+      <a href="../02-major-basic/index.html">전공기초과정 인정시험</a>
+      <a href="../03-major-advanced/index.html">전공심화과정 인정시험</a>
+      <a href="../04-comprehensive/index.html">학위취득 종합시험</a>
+    </nav>
+  </header>
+
+  <aside aria-label="교양과정 인정시험 과목 목록">
+    <strong class="side-title">교양과정 인정시험</strong>
+    <a href="index.html">과정 개요</a>
+    <p class="side-group">1교시 (필수)</p>
+    <details class="side-sub">
+      <summary>국어</summary>
+      <a href="korean.html">전체 보기</a>
+      <a href="korean.html#domain-1">1. 국어학</a>
+      <a href="korean.html#domain-2">2. 고전문학</a>
+      <a href="korean.html#domain-3">3. 현대문학</a>
+      <a href="korean.html#sec-1">시험 문제 예시</a>
+    </details>
+    <details class="side-sub">
+      <summary>국사</summary>
+      <a href="history.html">전체 보기</a>
+      <a href="history.html#domain-1">1. 원시고대사회</a>
+      <a href="history.html#domain-2">2. 중세사회</a>
+      <a href="history.html#domain-3">3. 근대사회</a>
+      <a href="history.html#domain-4">4. 현대사회</a>
+      <a href="history.html#sec-1">시험 문제 예시</a>
+    </details>
+    <p class="side-group">2교시 (필수)</p>
+    <details class="side-sub">
+      <summary>영어</summary>
+      <a href="english.html">전체 보기</a>
+      <a href="english.html#domain-1">1. 어휘 및 숙어</a>
+      <a href="english.html#domain-2">2. 문법과 구조</a>
+      <a href="english.html#domain-3">3. 독해력</a>
+      <a href="english.html#domain-4">4. 영작</a>
+      <a href="english.html#domain-5">5. 생활영어</a>
+      <a href="english.html#sec-1">시험 문제 예시</a>
+    </details>
+    <p class="side-group">3교시 (선택)</p>
+    <details class="side-sub">
+      <summary>심리학개론</summary>
+      <a href="psychology.html">전체 보기</a>
+      <a href="psychology.html#domain-1">1. 심리학의 본질</a>
+      <a href="psychology.html#domain-2">2. 행동의 생리적 기초</a>
+      <a href="psychology.html#domain-3">3. 심리적 발달</a>
+      <a href="psychology.html#domain-4">4. 동기와 정서</a>
+      <a href="psychology.html#domain-5">5. 감각과 지각</a>
+      <a href="psychology.html#domain-6">6. 학습과 기억</a>
+      <a href="psychology.html#domain-7">7. 언어와 사고</a>
+      <a href="psychology.html#domain-8">8. 정신능력과 측정</a>
+      <a href="psychology.html#domain-9">9. 성격과 측정</a>
+      <a href="psychology.html#domain-10">10. 적응과 이상행동</a>
+      <a href="psychology.html#domain-11">11. 사회적 행동</a>
+      <a href="psychology.html#sec-1">시험 문제 예시</a>
+    </details>
+    <details class="side-sub active" open>
+      <summary>일반수학</summary>
+      <a href="general-math.html">전체 보기</a>
+      <a href="general-math.html#domain-1">1. 집합과 함수</a>
+      <a href="general-math.html#domain-2">2. 행렬과 행렬식</a>
+      <a href="general-math.html#domain-3">3. 벡터</a>
+      <a href="general-math.html#domain-4">4. 미분법과 그 응용</a>
+      <a href="general-math.html#domain-5">5. 적분법</a>
+      <a href="general-math.html#domain-6">6. 편미분법</a>
+      <a href="general-math.html#sec-1">시험문제 예시</a>
+    </details>
+    <a class="side-schedule" href="../schedule.html#01-general">이 과정 시험 일정 →</a>
+  </aside>
+
+  <main>
+    <p class="breadcrumb"><a href="../index.html">홈</a> &gt; <a href="index.html">교양과정 인정시험</a> &gt; 일반수학</p>
+    <h2>일반수학</h2>
+
+    <h3>영역 구조</h3>
+    <ul class="tree">
+      <li id="domain-1"><strong>1. 집합과 함수</strong>
+        <ul>
+        <li>가. 집합과 그 연산
+          <ul>
+          <li>1. 주어진 집합 간의 연산</li>
+          <li>2. 합집합, 교집합 개념의 확장</li>
+          <li>3. 실수집합의 기본 성질</li>
+          </ul>
+        </li>
+        <li>나. 함수와 관계
+          <ul>
+          <li>1. 전사, 단사, 전단사 함수</li>
+          <li>2. 함수의 역상(inverse image)</li>
+          <li>3. 역함수의 개념</li>
+          <li>4. 합성함수</li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li id="domain-2"><strong>2. 행렬과 행렬식</strong>
+        <ul>
+        <li>가. 행렬
+          <ul>
+          <li>1. 행렬의 정의</li>
+          <li>2. 행렬의 기본 연산</li>
+          <li>3. 벡터공간의 기초 개념</li>
+          </ul>
+        </li>
+        <li>나. 행렬의 곱과 역행렬
+          <ul>
+          <li>1. 행렬의 곱과 역행렬</li>
+          <li>2. 역행렬의 기본 성질</li>
+          </ul>
+        </li>
+        <li>다. 연립 일차방정식과 가우스 소거법</li>
+        <li>라. 행렬식
+          <ul>
+          <li>1. 치환의 기초 개념</li>
+          <li>2. 행렬식의 정의</li>
+          <li>3. 행렬식의 기본 성질</li>
+          </ul>
+        </li>
+        <li>마. 여인수와 크래머의 공식
+          <ul>
+          <li>1. 여인수(Cofactor)</li>
+          <li>2. 연립동차 일차방정식의 해법</li>
+          <li>3. 비동차 연립일차방정식의 해법</li>
+          </ul>
+        </li>
+        <li>바. 역행렬의 계산</li>
+        </ul>
+      </li>
+      <li id="domain-3"><strong>3. 벡터</strong>
+        <ul>
+        <li>가. n-공간</li>
+        <li>나. 위치벡터
+          <ul>
+          <li>1. 유향선분</li>
+          <li>2. 유향선분과 위치벡터</li>
+          </ul>
+        </li>
+        <li>다. 내적
+          <ul>
+          <li>1. 2-공간, 3-공간상의 벡터의 내적</li>
+          <li>2. n-공간에서의 내적</li>
+          </ul>
+        </li>
+        <li>라. 직선과 평면의 방정식
+          <ul>
+          <li>1. 직선의 방정식</li>
+          <li>2. 평면의 방정식</li>
+          <li>3. 벡터의 외적</li>
+          </ul>
+        </li>
+        <li>마. 연립일차부등식과 볼록집합 및 간단한 선형계획의 문제
+          <ul>
+          <li>1. 선형계획의 기본 개념</li>
+          <li>2. 선형계획의 해법</li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li id="domain-4"><strong>4. 미분법과 그 응용</strong>
+        <ul>
+        <li>가. 극한
+          <ul>
+          <li>1. 극한의 기본개념</li>
+          <li>2. 로피탈의 정리</li>
+          </ul>
+        </li>
+        <li>나. 도함수
+          <ul>
+          <li>1. 미분계수</li>
+          <li>2. 도함수의 응용</li>
+          </ul>
+        </li>
+        <li>다. 다항함수와 유리함수의 미분법</li>
+        <li>라. 음함수의 미분법</li>
+        <li>마. 역함수와 그 미분법
+          <ul>
+          <li>1. 역함수의 미분 가능성</li>
+          <li>2. 삼각함수의 미분법</li>
+          <li>3. 역삼각함수의 미분법</li>
+          </ul>
+        </li>
+        <li>바. 지수함수와 로그함수의 미분법</li>
+        <li>사. 미분법의 응용
+          <ul>
+          <li>1. 곡선의 매개 방정식</li>
+          <li>2. 근사값의 계산</li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li id="domain-5"><strong>5. 적분법</strong>
+        <ul>
+        <li>가. 부정적분
+          <ul>
+          <li>1. 부정적분</li>
+          <li>2. 특수함수의 부정적분</li>
+          </ul>
+        </li>
+        <li>나. 정적분
+          <ul>
+          <li>1. 정적분과 리이만 합</li>
+          <li>2. 정적분의 응용</li>
+          </ul>
+        </li>
+        <li>다. 미적분학의 기본정리</li>
+        <li>라. 치환적분법과 부분적분법
+          <ul>
+          <li>1. 부분적분법</li>
+          <li>2. 치환적분법</li>
+          </ul>
+        </li>
+        <li>마. 간단한 일계 미분방정식</li>
+        </ul>
+      </li>
+      <li id="domain-6"><strong>6. 편미분법</strong>
+        <ul>
+        <li>가. 공간직교좌표계
+          <ul>
+          <li>1. 직교좌표계</li>
+          <li>2. 원주좌표계</li>
+          <li>3. 구면좌표계</li>
+          </ul>
+        </li>
+        <li>나. 다변수함수
+          <ul>
+          <li>1. 다변수함수</li>
+          <li>2. 미분가능성</li>
+          </ul>
+        </li>
+        <li>다. 편도함수</li>
+        <li>라. 전미분
+          <ul>
+          <li>1. 다변수함수의 증분과 전미분</li>
+          <li>2. 음함수의 미분</li>
+          </ul>
+        </li>
+        <li>마. 합성함수의 편미분법
+          <ul>
+          <li>1. 연쇄법칙</li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 id="sec-1">시험문제 예시</h3>
+    <article class="question" data-answer="④">
+      <p>1. 함수 $f(x) = x^2 + 2x - 3$, $x &gt; 0$ 의 역함수를 $g$라 할 때, $g'(0)$의 값은?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-1" value="①" /><span>① $1$</span></label></li>
+        <li><label><input type="radio" name="q-1" value="②" /><span>② $2$</span></label></li>
+        <li><label><input type="radio" name="q-1" value="③" /><span>③ $1/2$</span></label></li>
+        <li><label><input type="radio" name="q-1" value="④" /><span>④ $1/4$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ④</strong> $f'(x) = 2x + 2$이므로 $g'(y) = 1/(2x + 2)$이고, 한편 $f(1) = 0$이면 $g(0) = 1$ 이므로 $g'(0) = 1/f(1) = 1/4$ (※ 원문 표기 기준)
+      </details>
+    </article>
+    <article class="question" data-answer="④">
+      <p>2. $A$가 임의의 $2 \times 2$ 행렬일 때, 다음 중 옳은 것은? (단, $A$의 행렬식은 $|A|$로 나타낸다.)<span class="q-feedback"></span></p>
+      <ol class="choices">
+        <li><label><input type="radio" name="q-2" value="①" /><span>① $|2A| = 2|A|$</span></label></li>
+        <li><label><input type="radio" name="q-2" value="②" /><span>② $A^2 = A$이면 $A$는 영행렬 또는 단위행렬이다.</span></label></li>
+        <li><label><input type="radio" name="q-2" value="③" /><span>③ $|-A| = -|A|$</span></label></li>
+        <li><label><input type="radio" name="q-2" value="④" /><span>④ 임의의 $2 \times 2$ 행렬 $B$에 대해 $|AB| = |A||B|$ 이다.</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ④</strong>
+      </details>
+    </article>
+    <article class="question" data-answer="①">
+      <p>3. 정방행렬 $A$에 관한 다음 명제 중 옳은 것만 골라 놓은 것은?<span class="q-feedback"></span></p>
+      <div class="math-block">$$A = \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\ 6 &amp; 5 &amp; 4 &amp; 3 &amp; 2 &amp; 1 \\ 3 &amp; 2 &amp; 1 &amp; 6 &amp; 5 &amp; 4 \\ 7 &amp; 7 &amp; 7 &amp; 7 &amp; 7 &amp; 7 \\ 9 &amp; 7 &amp; 7 &amp; 9 &amp; 7 &amp; 5 \\ 0 &amp; 1 &amp; 0 &amp; 2 &amp; 0 &amp; 3 \end{pmatrix}$$</div>
+      <div class="q-box">(a) $A$의 역행렬은 존재하지 않는다.<br>(b) $A$의 전치행렬의 행렬식의 값은 양수이다.<br>(c) $A$의 행렬식의 값은 $0$이다.<br>(d) $A$의 행렬식의 값은 $1$이다.<br>(e) $A$의 역행렬의 행렬식은 $A$의 행렬식의 값과 같다.</div>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-3" value="①" /><span>① (a), (c)</span></label></li>
+        <li><label><input type="radio" name="q-3" value="②" /><span>② (b), (d), (e)</span></label></li>
+        <li><label><input type="radio" name="q-3" value="③" /><span>③ (b), (c), (e)</span></label></li>
+        <li><label><input type="radio" name="q-3" value="④" /><span>④ (a), (d)</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ①</strong> 주어진 정방행렬의 제 4행이 제 1행과 제 2행의 합으로 표시되므로 주어진 행렬의 행렬식의 값은 $0$이다. 그러므로, 역행렬은 존재하지 않는다. 한편, 전치행렬의 행렬식의 값은 주어진 행렬의 행렬식의 값과 같다.
+      </details>
+    </article>
+    <article class="question" data-answer="③">
+      <p>4. 두 집합 $A, B$에 대하여 $A \cap B = \phi$일 때, $(A \cap B^c) \cup (A^c \cap B)$를 간단히 하면?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-4" value="①" /><span>① $A$</span></label></li>
+        <li><label><input type="radio" name="q-4" value="②" /><span>② $B$</span></label></li>
+        <li><label><input type="radio" name="q-4" value="③" /><span>③ $A \cup B$</span></label></li>
+        <li><label><input type="radio" name="q-4" value="④" /><span>④ $A - B$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ③</strong>
+      </details>
+    </article>
+    <article class="question" data-answer="②">
+      <p>5. 부정적분 $\displaystyle\int \frac{1}{4 + x^2}\,dx$를 계산하면?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-5" value="①" /><span>① $\tan^{-1} \dfrac{x}{2} + c$</span></label></li>
+        <li><label><input type="radio" name="q-5" value="②" /><span>② $\dfrac{1}{2} \tan^{-1} \dfrac{x}{2} + c$</span></label></li>
+        <li><label><input type="radio" name="q-5" value="③" /><span>③ $\sin^{-1} \dfrac{x}{2} + c$</span></label></li>
+        <li><label><input type="radio" name="q-5" value="④" /><span>④ $\dfrac{1}{2} \sin^{-1} \dfrac{x}{2} + c$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ②</strong>
+      </details>
+    </article>
+    <article class="question" data-answer="②">
+      <p>6. 미분가능한 함수 $f(x)$에 대해 $\displaystyle\int_2^x f(t)\,dt = f(x) + 4$일 때, 미분계수 $f'(2)$를 구하면?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-6" value="①" /><span>① $4$</span></label></li>
+        <li><label><input type="radio" name="q-6" value="②" /><span>② $-4$</span></label></li>
+        <li><label><input type="radio" name="q-6" value="③" /><span>③ $2$</span></label></li>
+        <li><label><input type="radio" name="q-6" value="④" /><span>④ $-2$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ②</strong>
+      </details>
+    </article>
+    <article class="question" data-answer="③">
+      <p>7. $f(x, y) = x^2 - 2xy + 3y^2$일 때, 극한값 $\displaystyle\lim_{k \to 0} \frac{f(x, y+k) - f(x, y)}{k}$를 구하면?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-7" value="①" /><span>① $2x - 2y$</span></label></li>
+        <li><label><input type="radio" name="q-7" value="②" /><span>② $-2x + 2y$</span></label></li>
+        <li><label><input type="radio" name="q-7" value="③" /><span>③ $-2x + 6y$</span></label></li>
+        <li><label><input type="radio" name="q-7" value="④" /><span>④ $2x - 6y$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ③</strong>
+      </details>
+    </article>
+    <article class="question" data-answer="①">
+      <p>8. 세 점 $(-4, 2, -2), (-1, 3, 2), (5, a, b)$가 한 직선 상에 있을 때, $a$와 $b$의 값을 구하면?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-8" value="①" /><span>① $a = 5, b = 10$</span></label></li>
+        <li><label><input type="radio" name="q-8" value="②" /><span>② $a = 5, b = 5$</span></label></li>
+        <li><label><input type="radio" name="q-8" value="③" /><span>③ $a = 0, b = 10$</span></label></li>
+        <li><label><input type="radio" name="q-8" value="④" /><span>④ $a = 0, b = 5$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ①</strong>
+      </details>
+    </article>
+    <article class="question" data-answer="③">
+      <p>9. 극한값 $\displaystyle\lim_{x \to 0} (1 + x)^{\frac{1}{x}}$을 구하면?<span class="q-feedback"></span></p>
+      <ol class="choices inline">
+        <li><label><input type="radio" name="q-9" value="①" /><span>① $0$</span></label></li>
+        <li><label><input type="radio" name="q-9" value="②" /><span>② $1$</span></label></li>
+        <li><label><input type="radio" name="q-9" value="③" /><span>③ $e$</span></label></li>
+        <li><label><input type="radio" name="q-9" value="④" /><span>④ $\infty$</span></label></li>
+      </ol>
+      <details>
+        <summary>정답 보기</summary>
+        <strong>[정답] ③</strong>
+      </details>
+    </article>
+    <div class="quiz-bar">
+      <button id="gradeQuizBtn" class="primary" type="button">결과 보기</button>
+      <button id="resetQuizBtn" type="button">다시 풀기</button>
+      <span id="quizResult" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <footer>독학학위제 컴퓨터공학 학습 노트</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

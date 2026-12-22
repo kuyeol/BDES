@@ -1,10 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>독학학위제 학습 노트</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
-<h1>Hello World!</h1>
+<header>
+  <a class="site-title" id="siteTitle" href="#/">독학학위제 학습 노트</a>
+  <button id="toggleAnswersBtn" type="button" hidden>정답 펼치기</button>
+  <button id="themeBtn" type="button">다크</button>
+  <nav id="topNav" aria-label="과정 선택"></nav>
+</header>
+
+<aside id="sidebar" aria-label="과목 목록" hidden></aside>
+<main id="app">불러오는 중...</main>
+<footer id="siteFooter"></footer>
+
+<script src="assets/app.js"></script>
 </body>
 </html>
