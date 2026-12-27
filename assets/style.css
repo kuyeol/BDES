@@ -647,14 +647,17 @@ main:has(> section.schedule-block) { grid-template-columns: 1fr; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
-  border: 1px solid var(--border-color, #ccc);
-  border-radius: 6px;
+  width: 36px;
+  height: 36px;
   color: inherit;
+  border-radius: 6px;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
   transition: background 0.2s;
+}
+
+.github-btn svg {
+  width: 22px;
+  height: 22px;
 }
 
 .github-btn:hover {
