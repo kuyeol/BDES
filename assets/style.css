@@ -642,3 +642,21 @@ footer {
 }
 
 main:has(> section.schedule-block) { grid-template-columns: 1fr; }
+
+.github-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.github-btn:hover {
+  background: var(--hover-bg, #eee);
+}
