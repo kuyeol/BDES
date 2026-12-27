@@ -663,3 +663,25 @@ main:has(> section.schedule-block) { grid-template-columns: 1fr; }
 .github-btn:hover {
   background: var(--hover-bg, #eee);
 }
+#themeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#themeBtn svg {
+  width: 21px;
+  height: 21px;
+}
+
+#themeBtn:hover {
+  background: var(--hover-bg, #eee);
+}
